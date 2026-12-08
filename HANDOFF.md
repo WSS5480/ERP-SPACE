@@ -56,7 +56,7 @@ bash db/apply.sh --reset --seed && npm run -s smoke:modules && npm run -s smoke
   ```
   git branch -f release retail-erp && git push origin release:main
   ```
-  That autodeploys the Render service ERP-api (`srv-daokormgekts73cm3g90`, workspace `tea-d9vtr0u1egvs73fd7de0`).
+  That autodeploys the Render service ERP-api (`srv-dcc4fpec6qcc73aogri0`, workspace `tea-d9vtr0u1egvs73fd7de0`).
 - **Before every push:** a final upgrade simulation. Start the old commit's server with `ERP_SEED=placeholder`, then start the new server on the same DB.
 - **Live environment:**
   - Free plan, on the shared APPS-db (schema `erp`). It is not reachable from here.
@@ -66,6 +66,7 @@ bash db/apply.sh --reset --seed && npm run -s smoke:modules && npm run -s smoke
 
 ## Change log (newest first)
 
+- 2026-12-08: the Render service was deleted (freeing slots for games) and recreated as `pentex-erp-api` (srv-dcc4fpec6qcc73aogri0, free plan, same URL) on APPS-db, schema `erp`; data intact. New ERP_SECRET_KEY, so any saved feed/SFTP secrets must be typed again. hca-domo-bridge deleted to make room (Hobby tier: 25 services).
 - 2026-11-12: setup-mode approvals before go-live (branch `mod-setupops`, 0066 + seed 0037): ERP setup approves new vendors and new hires only; ends at Go live, first trading entry, or 60 days after the first; countdown chip on the console and in the support banner; the install token needs `x-erp-reason`; Go live only signed in as the owner, after ticking the list shown; digest names each line and shows a hire's pay. Review fixes: no API tokens, invite links or owners minted from support mode (a live hole); support-made tokens revoked by 0066 and marked; the install token never gets an invite link; a password set from an operator-handled link is logged and told in the owner's digest; the 60 days run on the database clock.
 - 2026-11-12: HANDOFF.md added.
 - 2026-11-11, 7bce1e0: self-approval for one-owner stores across every flow; release needs a releasing role; owner digest.
